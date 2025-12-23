@@ -1,177 +1,205 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Menu } from "lucide-react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
+
+const navLinks = [
+  { href: "/about", label: "ABOUT" },
+  { href: "/blog", label: "BLOG" },
+  { href: "/projects", label: "PROJECTS" },
+  { href: "/resume", label: "RESUME" },
+];
 
 const Header = () => {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  return (
-    <header className="fixed top-0 left-0 right-0 bg-[var(--theme-bg)] z-50 py-4 border-none md:border-b border-[var(--terminal-color)]">
-      <div className="max-w-screen-2xl mx-auto text-center font-dos">
-        <div className="flex justify-between items-center gap-2 lg:hidden">
-          <Link href="/">
-            <Image
-              src="/images/dm3.png"
-              alt="David Mostoller"
-              className="object-cover ml-4 block dark:hidden"
-              height={32}
-              width={240}
-            />
-            <Image
-              src="/images/dm2.png"
-              alt="David Mostoller"
-              className="object-cover ml-4 hidden dark:block"
-              height={32}
-              width={240}
-            />
-          </Link>
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="lg:hidden fixed top-4 right-4 bg-[var(--theme-bg)] border border-[var(--terminal-color)] hover:bg-[var(--button-bg)] font-mono whitespace-pre shadow shadow-[var(--theme-bg)]"
-            aria-label="Toggle menu"
-          >
-            <Menu className="h-8 w-8" />
-          </button>
-        </div>
+  // Close menu on ESC key
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    if (isMenuOpen) {
+      document.addEventListener("keydown", handleEsc);
+      return () => document.removeEventListener("keydown", handleEsc);
+    }
+  }, [isMenuOpen]);
 
-        <div
-          className={`
-          lg:hidden fixed top-0 right-0 h-full w-full 
-          bg-[var(--theme-bg)] 
-          transform transition-transform duration-300 ease-in-out
-          ${isMenuOpen ? "translate-x-0" : "translate-x-full"}
-          z-50 pt-16
-        `}
-        >
-          <div className="px-4 py-2 border-b text-xl border-[var(--terminal-color)] mb-4">
-            ╔═ MENU ═╗
+  const isActive = (href: string) => pathname === href;
+
+  return (
+    <header className="fixed top-0 left-0 right-0 bg-[var(--theme-bg)] z-50 border-b-2 border-[var(--terminal-color)]">
+      <div className="max-w-screen-xl mx-auto font-dos">
+        {/* Desktop Header */}
+        <div className="hidden lg:flex items-center justify-between px-4 py-2">
+          {/* Window Controls (decorative) */}
+          <div className="flex items-center gap-2 text-sm opacity-60">
+            <span className="text-red-500">[-]</span>
+            <span className="text-yellow-500">[□]</span>
+            <span className="text-green-500">[X]</span>
           </div>
-          <nav className="flex flex-col gap-2 px-4">
-            <Link
-              href="/"
-              onClick={() => setIsMenuOpen(false)}
-              className={`p-2 text-lg ${
-                pathname === "/"
-                  ? "bg-[var(--button-bg)]"
-                  : "hover:bg-[var(--button-bg)]"
-              }`}
-            >
-              [HOME]
-            </Link>
-            <Link
-              href="/about"
-              onClick={() => setIsMenuOpen(false)}
-              className={`p-2 text-lg ${
-                pathname === "/about"
-                  ? "bg-[var(--button-bg)]"
-                  : "hover:bg-[var(--button-bg)]"
-              }`}
-            >
-              [ABOUT]
-            </Link>
-            <Link
-              href="/blog"
-              onClick={() => setIsMenuOpen(false)}
-              className={`p-2 text-lg ${
-                pathname === "/blog"
-                  ? "bg-[var(--button-bg)]"
-                  : "hover:bg-[var(--button-bg)]"
-              }`}
-            >
-              [BLOG]
-            </Link>
-            <Link
-              href="/projects"
-              onClick={() => setIsMenuOpen(false)}
-              className={`p-2 text-lg ${
-                pathname === "/projects"
-                  ? "bg-[var(--button-bg)]"
-                  : "hover:bg-[var(--button-bg)]"
-              }`}
-            >
-              [PROJECTS]
-            </Link>
-            <Link
-              href="/resume"
-              onClick={() => setIsMenuOpen(false)}
-              className={`p-2 text-lg ${
-                pathname === "/resume"
-                  ? "bg-[var(--button-bg)]"
-                  : "hover:bg-[var(--button-bg)]"
-              }`}
-            >
-              [RESUME]
-            </Link>
-          </nav>
-          <button
-            onClick={() => setIsMenuOpen(false)}
-            className="absolute top-4 right-4 px-2 text-2xl py-1 hover:bg-[var(--button-bg)]"
-          >
-            [X]
-          </button>
-        </div>
-        <nav className="hidden lg:flex flex-wrap justify-between gap-4 px-2 max-w-screen-lg mx-auto">
-          <Link href="/">
+
+          {/* Logo - Centered */}
+          <Link href="/" className="absolute left-1/2 -translate-x-1/2">
             <Image
               src="/images/dm3.png"
               alt="David Mostoller"
               className="object-cover block dark:hidden"
-              height={32}
-              width={240}
+              height={28}
+              width={200}
             />
             <Image
               src="/images/dm2.png"
               alt="David Mostoller"
               className="object-cover hidden dark:block"
-              height={32}
-              width={240}
+              height={28}
+              width={200}
             />
           </Link>
-          <Link
-            href="/about"
-            className={`px-6 py-1 sm:py-2 text-sm sm:text-base ${
-              pathname === "/about"
-                ? "bg-[var(--button-bg)] font-bold"
-                : "hover:bg-[var(--button-bg)] hover:text-terminal-color"
-            }`}
-          >
-            [ABOUT]
+
+          {/* Navigation */}
+          <nav className="flex items-center gap-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`relative px-4 py-2 text-sm transition-all group ${
+                  isActive(link.href)
+                    ? "bg-[var(--button-bg)] font-bold"
+                    : "hover:bg-[var(--button-bg)]"
+                }`}
+              >
+                <span
+                  className={`transition-colors ${
+                    isActive(link.href)
+                      ? "text-[var(--theme-highlight)]"
+                      : "group-hover:text-[var(--theme-highlight)]"
+                  }`}
+                >
+                  [
+                </span>
+                {link.label}
+                <span
+                  className={`transition-colors ${
+                    isActive(link.href)
+                      ? "text-[var(--theme-highlight)]"
+                      : "group-hover:text-[var(--theme-highlight)]"
+                  }`}
+                >
+                  ]
+                </span>
+                {/* Active indicator dot */}
+                {isActive(link.href) && (
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-[var(--theme-highlight)]" />
+                )}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        {/* Mobile Header */}
+        <div className="lg:hidden flex items-center justify-between px-4 py-3">
+          <Link href="/">
+            <Image
+              src="/images/dm3.png"
+              alt="David Mostoller"
+              className="object-cover block dark:hidden"
+              height={24}
+              width={180}
+            />
+            <Image
+              src="/images/dm2.png"
+              alt="David Mostoller"
+              className="object-cover hidden dark:block"
+              height={24}
+              width={180}
+            />
           </Link>
-          <Link
-            href="/blog"
-            className={`px-6 py-1 sm:py-2 text-sm sm:text-base ${
-              pathname === "/blog"
-                ? "bg-[var(--button-bg)] font-bold"
-                : "hover:bg-[var(--button-bg)] hover:text-terminal-color"
-            }`}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="px-3 py-2 border border-[var(--terminal-color)] hover:bg-[var(--button-bg)] transition-colors"
+            aria-label="Toggle menu"
           >
-            [BLOG]
-          </Link>
-          <Link
-            href="/projects"
-            className={`px-6 py-1 sm:py-2 text-sm sm:text-base ${
-              pathname === "/projects"
-                ? "bg-[var(--button-bg)] font-bold"
-                : "hover:bg-[var(--button-bg)] hover:text-terminal-color"
-            }`}
-          >
-            [PROJECTS]
-          </Link>
-          <Link
-            href="/resume"
-            className={`px-6 py-1 sm:py-2 text-sm sm:text-base ${
-              pathname === "/resume"
-                ? "bg-[var(--button-bg)] font-bold"
-                : "hover:bg-[var(--button-bg)] hover:text-terminal-color"
-            }`}
-          >
-            [RESUME]
-          </Link>
-        </nav>
+            {isMenuOpen ? "[X]" : "[=]"}
+          </button>
+        </div>
+
+        {/* Mobile Menu Panel */}
+        <div
+          className={`
+            lg:hidden fixed inset-0 bg-[var(--theme-bg)] z-50
+            transform transition-transform duration-300 ease-in-out
+            ${isMenuOpen ? "translate-x-0" : "translate-x-full"}
+            flex flex-col
+          `}
+        >
+          {/* Menu Header */}
+          <div className="flex items-center justify-between px-4 py-3 border-b-2 border-[var(--terminal-color)]">
+            <span className="font-bold">NAVIGATION</span>
+            <button
+              onClick={() => setIsMenuOpen(false)}
+              className="px-3 py-2 border border-[var(--terminal-color)] hover:bg-[var(--button-bg)] transition-colors"
+            >
+              [X]
+            </button>
+          </div>
+
+          {/* ASCII Frame */}
+          <div className="px-4 py-4 text-center text-sm opacity-60">
+            <pre className="inline-block text-left">
+              {`╔════════════════════════╗
+║       MAIN MENU        ║
+╚════════════════════════╝`}
+            </pre>
+          </div>
+
+          {/* Menu Links */}
+          <nav className="flex-1 px-4">
+            <Link
+              href="/"
+              onClick={() => setIsMenuOpen(false)}
+              className={`flex items-center gap-2 p-4 text-lg border-b border-dashed border-[var(--terminal-color)]/30 transition-all ${
+                pathname === "/"
+                  ? "bg-[var(--button-bg)] pl-6"
+                  : "hover:bg-[var(--button-bg)] hover:pl-6"
+              }`}
+            >
+              <span className="text-[var(--theme-highlight)]">►</span>
+              HOME
+              {pathname === "/" && (
+                <span className="ml-auto text-[var(--theme-highlight)]">*</span>
+              )}
+            </Link>
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsMenuOpen(false)}
+                className={`flex items-center gap-2 p-4 text-lg border-b border-dashed border-[var(--terminal-color)]/30 transition-all ${
+                  isActive(link.href)
+                    ? "bg-[var(--button-bg)] pl-6"
+                    : "hover:bg-[var(--button-bg)] hover:pl-6"
+                }`}
+              >
+                <span className="text-[var(--theme-highlight)]">►</span>
+                {link.label}
+                {isActive(link.href) && (
+                  <span className="ml-auto text-[var(--theme-highlight)]">
+                    *
+                  </span>
+                )}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Menu Footer */}
+          <div className="px-4 py-4 border-t border-[var(--terminal-color)] text-center text-xs opacity-60">
+            <pre className="inline-block">
+              {`[ESC] Close  |  v1.0.0`}
+            </pre>
+          </div>
+        </div>
       </div>
     </header>
   );

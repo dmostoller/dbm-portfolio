@@ -16,6 +16,18 @@
   --theme-light-button: #e7e5e4;
   --theme-dark-button: #44403c;
   --theme-bg: var(--theme-light-bg);
+
+  /* Design tokens - Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  /* Design tokens - Timing */
+  --transition-fast: 0.15s;
+  --transition-normal: 0.25s;
+  --transition-slow: 0.4s;
 }
 
 /* System theme-aware default */
@@ -346,4 +358,456 @@ body {
 
 .animate-fadeIn {
   animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* ============================================
+   CRT / MONITOR EFFECTS
+   ============================================ */
+
+/* Subtle scanlines overlay */
+.crt-scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 1px,
+    rgba(0, 0, 0, 0.03) 1px,
+    rgba(0, 0, 0, 0.03) 2px
+  );
+}
+
+/* Moving scanline bar */
+.crt-scanline-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.02);
+  z-index: 1001;
+  pointer-events: none;
+  animation: scanlineBar 8s linear infinite;
+}
+
+@keyframes scanlineBar {
+  0% { top: -4px; }
+  100% { top: 100vh; }
+}
+
+/* Vignette effect */
+.crt-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 60%,
+    rgba(0, 0, 0, 0.12) 90%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+}
+
+/* Phosphor glow for text */
+.phosphor-glow {
+  text-shadow:
+    0 0 1px var(--terminal-color),
+    0 0 2px color-mix(in srgb, var(--terminal-color) 50%, transparent);
+}
+
+/* Stronger bloom effect */
+.phosphor-bloom {
+  text-shadow:
+    0 0 2px var(--terminal-color),
+    0 0 5px color-mix(in srgb, var(--terminal-color) 40%, transparent),
+    0 0 10px color-mix(in srgb, var(--terminal-color) 20%, transparent);
+}
+
+/* Subtle text flicker */
+@keyframes textFlicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.85; }
+  94% { opacity: 1; }
+  97% { opacity: 0.9; }
+  98% { opacity: 1; }
+}
+
+.text-flicker {
+  animation: textFlicker 4s infinite;
+}
+
+/* ============================================
+   DOS WINDOW STYLES
+   ============================================ */
+
+.dos-window {
+  position: relative;
+  background: var(--theme-bg);
+  border: 2px solid var(--terminal-color);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--terminal-color) 40%, transparent);
+}
+
+.dos-window-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--terminal-color);
+  color: var(--theme-bg);
+  font-family: DOS, monospace;
+  border-bottom: 2px solid var(--terminal-color);
+  user-select: none;
+}
+
+.dos-window-buttons {
+  display: flex;
+  gap: var(--space-sm);
+  font-size: 0.875rem;
+}
+
+.dos-window-btn {
+  cursor: default;
+  transition: opacity var(--transition-fast);
+}
+
+.dos-window-btn:hover {
+  opacity: 0.7;
+}
+
+.dos-window-title {
+  flex: 1;
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  font-size: 0.875rem;
+}
+
+.dos-window-content {
+  padding: var(--space-md);
+  min-height: 100px;
+}
+
+.dos-window-statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-xs) var(--space-md);
+  border-top: 1px solid var(--terminal-color);
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* Window focus glow */
+.dos-window:focus-within {
+  box-shadow:
+    4px 4px 0 color-mix(in srgb, var(--terminal-color) 40%, transparent),
+    0 0 20px color-mix(in srgb, var(--terminal-color) 20%, transparent);
+}
+
+/* ============================================
+   BUTTON & LINK STYLES
+   ============================================ */
+
+.dos-button {
+  position: relative;
+  background: var(--button-bg);
+  border: 1px solid var(--terminal-color);
+  padding: var(--space-sm) var(--space-md);
+  font-family: 'DOS', monospace;
+  color: var(--terminal-color);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  overflow: hidden;
+}
+
+.dos-button:hover {
+  background: var(--terminal-color);
+  color: var(--theme-bg);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--terminal-color) 40%, transparent);
+}
+
+.dos-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--terminal-color) 30%, transparent);
+}
+
+.dos-button:focus-visible {
+  outline: 2px dashed var(--theme-highlight);
+  outline-offset: 2px;
+}
+
+/* Terminal link with bracket animation */
+.terminal-link {
+  position: relative;
+  color: var(--terminal-color);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.terminal-link::before {
+  content: '[';
+  opacity: 0;
+  transform: translateX(4px);
+  transition: all var(--transition-fast);
+  display: inline-block;
+}
+
+.terminal-link::after {
+  content: ']';
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: all var(--transition-fast);
+  display: inline-block;
+}
+
+.terminal-link:hover {
+  text-shadow: 0 0 4px var(--terminal-color);
+}
+
+.terminal-link:hover::before,
+.terminal-link:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Underline animation link */
+.terminal-link-underline {
+  position: relative;
+}
+
+.terminal-link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--terminal-color);
+  box-shadow: 0 0 4px var(--terminal-color);
+  transition: width var(--transition-normal);
+}
+
+.terminal-link-underline:hover::after {
+  width: 100%;
+}
+
+/* ============================================
+   CARD EFFECTS
+   ============================================ */
+
+.dos-card {
+  position: relative;
+  border: 1px solid var(--terminal-color);
+  transition: all var(--transition-normal);
+}
+
+.dos-card-shadow {
+  position: absolute;
+  inset: 6px -6px -6px 6px;
+  background: var(--terminal-color);
+  opacity: 0.2;
+  transition: all var(--transition-fast);
+  z-index: -1;
+}
+
+.dos-card:hover .dos-card-shadow {
+  transform: translate(2px, 2px);
+  opacity: 0.35;
+}
+
+.dos-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--terminal-color) 15%, transparent);
+}
+
+/* Tech badge */
+.tech-badge {
+  font-size: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  background: var(--button-bg);
+  border: 1px solid var(--terminal-color);
+  transition: all var(--transition-fast);
+}
+
+.tech-badge:hover {
+  background: var(--terminal-color);
+  color: var(--theme-bg);
+  transform: scale(1.05);
+}
+
+/* ============================================
+   LOADING & PROGRESS
+   ============================================ */
+
+/* Blinking cursor */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.blink-cursor::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+}
+
+/* DOS progress bar */
+.dos-progress {
+  border: 1px solid var(--terminal-color);
+  padding: 2px;
+  width: 100%;
+}
+
+.dos-progress-bar {
+  height: 16px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--terminal-color) 0px,
+    var(--terminal-color) 8px,
+    transparent 8px,
+    transparent 12px
+  );
+}
+
+/* ASCII spinner */
+@keyframes asciiSpin {
+  0% { content: '|'; }
+  25% { content: '/'; }
+  50% { content: '-'; }
+  75% { content: '\\'; }
+}
+
+.ascii-spinner::before {
+  content: '|';
+  animation: asciiSpin 0.5s steps(1) infinite;
+}
+
+/* ============================================
+   BOOT & REVEAL ANIMATIONS
+   ============================================ */
+
+@keyframes bootIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.boot-in {
+  animation: bootIn 0.5s ease-out forwards;
+}
+
+/* Staggered boot delays */
+.boot-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.boot-stagger > *:nth-child(2) { animation-delay: 80ms; }
+.boot-stagger > *:nth-child(3) { animation-delay: 160ms; }
+.boot-stagger > *:nth-child(4) { animation-delay: 240ms; }
+.boot-stagger > *:nth-child(5) { animation-delay: 320ms; }
+.boot-stagger > *:nth-child(6) { animation-delay: 400ms; }
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideUp {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+/* ============================================
+   BACKGROUND & PATTERNS
+   ============================================ */
+
+.bg-grid {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--terminal-color) 4%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--terminal-color) 4%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 24px 24px;
+}
+
+.bg-dots {
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--terminal-color) 8%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+/* ============================================
+   FILE LISTING STYLES
+   ============================================ */
+
+.file-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px dashed color-mix(in srgb, var(--terminal-color) 30%, transparent);
+  transition: background var(--transition-fast);
+}
+
+.file-row:hover {
+  background: var(--button-bg);
+}
+
+.file-row:last-child {
+  border-bottom: none;
+}
+
+/* ============================================
+   ACCESSIBILITY - Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-scanlines,
+  .crt-scanline-bar,
+  .text-flicker {
+    animation: none;
+  }
+
+  .blink-cursor::after {
+    animation: none;
+    opacity: 1;
+  }
+
+  .boot-in,
+  .animate-slideUp,
+  .animate-fadeIn {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .boot-stagger > * {
+    animation-delay: 0ms !important;
+  }
+
+  .dos-card,
+  .dos-card-shadow,
+  .dos-button,
+  .terminal-link,
+  .tech-badge {
+    transition: none;
+  }
 }

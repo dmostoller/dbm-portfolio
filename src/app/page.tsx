@@ -1,13 +1,14 @@
 "use client";
 import React, { useState, JSX } from "react";
 import CommandPrompt from "@/components/CommandPrompt";
+import DosWindow from "@/components/DosWindow";
 import { projects } from "@/data/projects";
 import RocketAnimation from "@/components/RocketAnimation";
 
 const WELCOME_MESSAGE = (
   <>
     Welcome to my{" "}
-    <span className="text-[var(--theme-highlight)]">
+    <span className="text-[var(--theme-highlight)] phosphor-bloom">
       software engineering portfolio
     </span>
     {"\nType 'help' for available commands"}
@@ -40,17 +41,38 @@ export default function Home() {
   };
 
   return (
-    <main className="bg-terminal-color font-dos min-h-screen max-w-3xl mx-auto p-4">
-      <div className="space-y-4 mb-8 mt-28">
-        {output.map((line, i) => (
-          <div key={i} className="font-dos whitespace-pre-wrap">
-            {line}
-          </div>
-        ))}
-      </div>
-      <CommandPrompt onCommand={handleCommand} />
-      <div className="text-center mt-16">
-        <RocketAnimation />
+    <main className="font-dos min-h-screen px-4 lg:px-8">
+      {/* Desktop layout with asymmetric positioning */}
+      <div className="relative max-w-5xl mx-auto pt-8 lg:pt-16">
+        {/* Terminal Window */}
+        <div className="boot-in">
+          <DosWindow
+            title="TERMINAL.EXE"
+            showStatusBar
+            statusText="Ready | C:\PORTFOLIO\"
+            className="max-w-4xl mx-auto lg:mx-0"
+          >
+            {/* Terminal Output */}
+            <div className="space-y-3 mb-4 max-h-[50vh] overflow-y-auto boot-stagger">
+              {output.map((line, i) => (
+                <div
+                  key={i}
+                  className="font-dos whitespace-pre-wrap phosphor-glow leading-relaxed pl-2 border-l-2 border-transparent hover:border-[var(--theme-highlight)] transition-colors"
+                >
+                  {line}
+                </div>
+              ))}
+            </div>
+
+            {/* Command Input */}
+            <CommandPrompt onCommand={handleCommand} />
+          </DosWindow>
+        </div>
+
+        {/* Rocket - Asymmetric on large screens */}
+        <div className="mt-12 lg:mt-0 lg:absolute lg:bottom-0 lg:right-0 xl:-right-8 flex justify-center lg:justify-end">
+          <RocketAnimation />
+        </div>
       </div>
     </main>
   );

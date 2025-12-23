@@ -6,6 +6,7 @@ import SocialLinks from "@/components/SocialLinks";
 import "./globals.css";
 import { ParticleProvider } from "@/context/ParticleContext";
 import ParticleRenderer from "@/components/ParticleRenderer";
+import CRTOverlay from "@/components/CRTOverlay";
 
 export const metadata: Metadata = {
   title: "David Mostoller - Software Engineer",
@@ -87,6 +88,7 @@ export default function RootLayout({
           <Header />
           <main className="mt-12 md:mt-16 lg:mt-32 mb-32 pt-4 pb-4">
             <ParticleRenderer />
+            <CRTOverlay />
             {children}
           </main>
           <SocialLinks />

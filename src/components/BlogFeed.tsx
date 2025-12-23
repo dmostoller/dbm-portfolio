@@ -2,7 +2,24 @@
 import { useState, useEffect } from "react";
 import Loading from "./Loading";
 import Error from "./Error";
+import DosWindow from "./DosWindow";
 import { useParticles } from "@/context/ParticleContext";
+
+const formatDate = (dateString: string): string => {
+  const date = new Date(dateString);
+  return date
+    .toLocaleDateString("en-US", {
+      month: "2-digit",
+      day: "2-digit",
+      year: "2-digit",
+    })
+    .replace(/\//g, "-");
+};
+
+const truncateTitle = (title: string, maxLen: number = 50): string => {
+  if (title.length <= maxLen) return title;
+  return title.substring(0, maxLen - 3) + "...";
+};
 
 interface FeedItem {
   title: string;
@@ -67,42 +84,72 @@ const BlogFeed = () => {
   if (error) return <Error message={error} code="FEED_ERR" />;
 
   return (
-    <div className="bg-terminal-color font-dos min-h-screen max-w-5xl mx-auto p-4">
-      <div className="text-left font-semibold text-lg">
-        <div className="ascii-border mb-4 text-[var(--theme-highlight)]">
-          C:\\&gt; BLOG.DIRECTORY
-        </div>
-      </div>
-      <div className="space-y-8 px-0 md:px-6">
-        {feedItems.map((item, index) => (
-          <div
-            key={index}
-            className="mb-8 pb-4 border-b border-[var(--terminal-color)]"
-          >
-            <div className="mb-2">
-              └─► {new Date(item.pubDate).toLocaleDateString()}
-            </div>
-            <div className="mb-4 font-semibold">{`C:\\>${item.title}`}</div>
-            <div className="mb-4 leading-relaxed">{item.description}</div>
-            <a
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block px-4 py-2  hover:bg-[var(--button-bg)] hover:text-terminal-color"
-            >
-              [READ MORE]
-            </a>
+    <div className="font-dos max-w-5xl mx-auto px-4 lg:px-8">
+      <div className="boot-in">
+        <DosWindow
+          title="BLOG.DIRECTORY"
+          showStatusBar
+          statusText={`${feedItems.length} file(s) | Path: C:\\BLOG\\`}
+        >
+          {/* File manager toolbar */}
+          <div className="flex items-center gap-4 border-b border-[var(--terminal-color)]/40 pb-2 mb-4 text-xs text-[var(--terminal-color)]/60">
+            <span>[F1] Help</span>
+            <span>[F3] View</span>
+            <span>[F5] Refresh</span>
+            <span className="ml-auto hidden sm:block">
+              Volume: PORTFOLIO | Dir: WRITINGS
+            </span>
           </div>
-        ))}
+
+          {/* File listing header */}
+          <div className="hidden sm:grid sm:grid-cols-12 gap-2 text-xs font-bold border-b border-[var(--terminal-color)] pb-2 mb-2 bg-[var(--terminal-color)] text-[var(--theme-bg)] px-2 py-1 -mx-4">
+            <span className="col-span-7 pl-2">FILENAME</span>
+            <span className="col-span-3">DATE</span>
+            <span className="col-span-2 text-right pr-2">TYPE</span>
+          </div>
+
+          {/* File listing */}
+          <div className="space-y-0">
+            {feedItems.map((item, index) => (
+              <a
+                key={index}
+                href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="file-row text-left grid grid-cols-1 sm:grid-cols-12 gap-2 items-center cursor-pointer group"
+              >
+                <span className="sm:col-span-7 flex items-center gap-2 truncate">
+                  <span className="text-[var(--theme-highlight)] group-hover:phosphor-bloom transition-all">
+                    [TXT]
+                  </span>
+                  <span className="truncate group-hover:phosphor-glow transition-all">
+                    {truncateTitle(item.title)}
+                  </span>
+                </span>
+                <span className="sm:col-span-3 text-sm text-[var(--terminal-color)]/70">
+                  {formatDate(item.pubDate)}
+                </span>
+                <span className="sm:col-span-2 text-right text-sm text-[var(--terminal-color)]/50 hidden sm:block">
+                  &lt;ARTICLE&gt;
+                </span>
+              </a>
+            ))}
+          </div>
+        </DosWindow>
       </div>
-      <div className="mt-8 text-center">
+
+      {/* Footer with link to Medium */}
+      <div
+        className="mt-6 text-center boot-in"
+        style={{ animationDelay: "200ms" }}
+      >
         <a
           href="https://medium.com/@dmostoller"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block px-4 py-2  hover:bg-[var(--button-bg)] hover:text-terminal-color"
+          className="dos-button inline-block"
         >
-          [READ MORE ON MY MEDIUM PAGE]
+          [OPEN MEDIUM.EXE]
         </a>
       </div>
     </div>

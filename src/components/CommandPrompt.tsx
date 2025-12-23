@@ -368,27 +368,35 @@ export default function CommandPrompt({ onCommand }: CommandPromptProps) {
     <>
       {showMatrix && <MatrixRain />}
       {showParty && <PartyMode onComplete={() => setShowParty(false)} />}
-      <div className="flex items-start font-dos relative">
-        {/* <span className="text-lg">%</span> */}
+      <div className="flex items-center font-dos relative group pt-3 border-t border-dashed border-[var(--terminal-color)]/30 mt-2">
         <TerminalIcon
           ref={terminalIconRef}
-          className="cursor-default p-0 hover:bg-transparent inline-flex"
+          className="cursor-default p-0 hover:bg-transparent inline-flex flex-shrink-0"
           style={{
             width: "20px",
             height: "20px",
             marginLeft: "0px",
-            marginRight: "0px",
+            marginRight: "4px",
           }}
         />
-        <input
-          ref={inputRef}
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          className="bg-transparent caret-transparent border-none outline-none pl-0 ml-0 font-dos w-full"
-          autoFocus
-        />
+        <div className="flex-1 relative">
+          <input
+            ref={inputRef}
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+            className="bg-transparent caret-transparent border-none outline-none font-dos w-full phosphor-glow"
+            autoFocus
+          />
+          {/* Blinking cursor */}
+          <span
+            className="absolute pointer-events-none"
+            style={{ left: `${input.length * 0.6}em` }}
+          >
+            <span className="blink-cursor" />
+          </span>
+        </div>
       </div>
     </>
   );
