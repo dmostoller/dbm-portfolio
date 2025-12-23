@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
+import { IBM_Plex_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import SocialLinks from "@/components/SocialLinks";
+import CRTOverlay from "@/components/CRTOverlay";
 import "./globals.css";
 import { ParticleProvider } from "@/context/ParticleContext";
 import ParticleRenderer from "@/components/ParticleRenderer";
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "David Mostoller - Software Engineer",
@@ -81,9 +90,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="default">
+    <html lang="en" data-theme="default" className={ibmPlexMono.variable}>
       <body className="bg-terminal text-terminal-text p-4 min-h-screen">
         <ParticleProvider>
+          <CRTOverlay />
           <Header />
           <main className="mt-12 md:mt-16 lg:mt-32 mb-32 pt-4 pb-4">
             <ParticleRenderer />

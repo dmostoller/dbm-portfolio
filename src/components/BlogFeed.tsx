@@ -1,8 +1,10 @@
 "use client";
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import Loading from "./Loading";
 import Error from "./Error";
 import { useParticles } from "@/context/ParticleContext";
+import { staggerContainer, staggerItem, fadeInUp } from "@/lib/animations";
 
 interface FeedItem {
   title: string;
@@ -60,7 +62,7 @@ const BlogFeed = () => {
 
   useEffect(() => {
     setShowParticles(false);
-    return () => setShowParticles(true); 
+    return () => setShowParticles(true);
   }, [setShowParticles]);
 
   if (isLoading) return <Loading message="Fetching blog posts..." />;
@@ -68,43 +70,68 @@ const BlogFeed = () => {
 
   return (
     <div className="bg-terminal-color font-dos min-h-screen max-w-5xl mx-auto p-4">
-      <div className="text-left font-semibold text-lg">
-        <div className="ascii-border mb-4 text-[var(--theme-highlight)]">
-          C:\\&gt; BLOG.DIRECTORY
+      <motion.div
+        className="text-left font-semibold text-lg"
+        initial="hidden"
+        animate="visible"
+        variants={fadeInUp}
+      >
+        <div className="ascii-border mb-6 text-[var(--theme-highlight)] text-glow">
+          C:\{">"} BLOG.DIRECTORY
         </div>
-      </div>
-      <div className="space-y-8 px-0 md:px-6">
+      </motion.div>
+      <motion.div
+        className="space-y-8 px-0 md:px-6"
+        initial="hidden"
+        animate="visible"
+        variants={staggerContainer}
+      >
         {feedItems.map((item, index) => (
-          <div
+          <motion.div
             key={index}
-            className="mb-8 pb-4 border-b border-[var(--terminal-color)]"
+            className="mb-8 pb-6 border-b border-[var(--terminal-color)]/30 group"
+            variants={staggerItem}
           >
-            <div className="mb-2">
-              └─► {new Date(item.pubDate).toLocaleDateString()}
+            <div className="mb-2 text-[var(--terminal-color)]/60">
+              <span className="inline-block bg-[var(--button-bg)]/40 px-2 py-0.5 text-sm">
+                └─► {new Date(item.pubDate).toLocaleDateString()}
+              </span>
             </div>
-            <div className="mb-4 font-semibold">{`C:\\>${item.title}`}</div>
-            <div className="mb-4 leading-relaxed">{item.description}</div>
-            <a
+            <div className="mb-4 font-semibold font-display text-lg group-hover:text-glow transition-all duration-200">
+              C:\{">"}{item.title}
+            </div>
+            <div className="mb-4 leading-relaxed text-[var(--terminal-color)]/80">
+              {item.description}
+            </div>
+            <motion.a
               href={item.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block px-4 py-2  hover:bg-[var(--button-bg)] hover:text-terminal-color"
+              className="inline-block px-4 py-2 hover:bg-[var(--button-bg)]/50 hover-glow transition-all duration-200 border border-transparent hover:border-[var(--terminal-color)]/30"
+              whileTap={{ scale: 0.98 }}
             >
               [READ MORE]
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
         ))}
-      </div>
-      <div className="mt-8 text-center">
-        <a
+      </motion.div>
+      <motion.div
+        className="mt-10 text-center"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.6 }}
+      >
+        <motion.a
           href="https://medium.com/@dmostoller"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block px-4 py-2  hover:bg-[var(--button-bg)] hover:text-terminal-color"
+          className="inline-block px-6 py-3 hover:bg-[var(--button-bg)]/50 hover-glow transition-all duration-200 border border-[var(--terminal-color)]/30 hover:border-[var(--terminal-color)]/60"
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
         >
           [READ MORE ON MY MEDIUM PAGE]
-        </a>
-      </div>
+        </motion.a>
+      </motion.div>
     </div>
   );
 };
